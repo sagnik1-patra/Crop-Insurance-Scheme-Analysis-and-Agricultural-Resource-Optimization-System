@@ -1,0 +1,28 @@
+project: Crop Insurance Scheme Analysis and Agricultural Resource Optimization System
+dataset: crop_insurance_scheme_for_the_fasli_year_1427_2017_18.csv
+target: Number of Experiments
+raw_input_columns:
+- Name of the Crop
+- Number of Blocks Notified
+engineered_features:
+- Crop
+- Season
+- Blocks
+excluded_all_missing_columns:
+- Premium Collected
+- Number of Beneficiaries
+- Amount Sanctioned (in Rs.)
+random_state: 42
+test_size: 0.25
+random_forest:
+  n_estimators: 300
+  min_samples_leaf: 2
+neural_network:
+  epochs: 150
+  batch_size: 4
+  learning_rate: 0.005
+  target_transform: log1p
+  inverse_transform: maximum(expm1(output), 0)
+artifacts:
+  keras: crop_insurance_model.h5
+  sklearn_and_preprocessor: crop_insurance_model.pkl

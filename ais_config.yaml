@@ -1,0 +1,21 @@
+project: Crop Insurance Scheme Analysis and Agricultural Resource Optimization System
+algorithm: Clonal Selection Artificial Immune System
+estimator: Ridge Regression with log1p target
+dataset: crop_insurance_scheme_for_the_fasli_year_1427_2017_18.csv
+target: Number of Experiments
+random_seed: 42
+population_size: 12
+generations: 15
+elite_count: 4
+random_immigrants: 3
+cross_validation_folds: 3
+test_size: 0.25
+optimized_alpha: 0.04938686632413992
+optimized_categorical_weight: 0.1
+best_cv_mae: 564.6654884609638
+excluded_missing_columns:
+- Premium Collected
+- Number of Beneficiaries
+- Amount Sanctioned (in Rs.)
+h5_input: Encoded features from saved PKL model
+h5_output: Log1p experiment count; apply expm1 and clip at zero

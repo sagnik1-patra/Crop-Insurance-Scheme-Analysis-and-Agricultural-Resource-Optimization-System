@@ -1,0 +1,51 @@
+{
+    "project": "Crop Insurance Scheme Analysis and Agricultural Resource Optimization System",
+    "algorithm": "Particle Swarm Optimization",
+    "estimator": "PSO-Optimized Ridge Regression",
+    "dataset": "crop_insurance_scheme_for_the_fasli_year_1427_2017_18.csv",
+    "target": "Number of Experiments",
+    "random_seed": 42,
+    "swarm_size": 12,
+    "iterations": 15,
+    "maximum_inertia": 0.9,
+    "minimum_inertia": 0.4,
+    "cognitive_coefficient": 1.5,
+    "social_coefficient": 1.5,
+    "velocity_limit_fraction": 0.2,
+    "cross_validation_folds": 3,
+    "test_size": 0.25,
+    "optimized_alpha": 0.05073186554651729,
+    "optimized_categorical_weight": 0.1,
+    "best_cv_mae": 564.3231487893398,
+    "excluded_missing_columns": [
+        "Premium Collected",
+        "Number of Beneficiaries",
+        "Amount Sanctioned (in Rs.)"
+    ],
+    "h5_input": "Encoded features from saved PKL pipeline",
+    "h5_output": "Log1p experiment count; apply expm1 and clip at zero",
+    "total_records": 20,
+    "training_records": 15,
+    "testing_records": 5,
+    "model_results": [
+        {
+            "Model": "Mean Baseline",
+            "MAE": 1507.52,
+            "RMSE": 1717.6415458412737,
+            "R2": -0.06779494161774768
+        },
+        {
+            "Model": "Ridge",
+            "MAE": 175.36968250787407,
+            "RMSE": 301.497984937979,
+            "R2": 0.9671003244813312
+        },
+        {
+            "Model": "PSO-Ridge",
+            "MAE": 850.4280898560722,
+            "RMSE": 1141.8787192658451,
+            "R2": 0.5280861261598626
+        }
+    ],
+    "limitations": "Small single-year dataset with missing insurance financial information."
+}

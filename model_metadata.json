@@ -1,0 +1,81 @@
+{
+    "project": "Crop Insurance Scheme Analysis and Agricultural Resource Optimization System",
+    "dataset": "crop_insurance_scheme_for_the_fasli_year_1427_2017_18.csv",
+    "target": "Number of Experiments",
+    "raw_input_columns": [
+        "Name of the Crop",
+        "Number of Blocks Notified"
+    ],
+    "engineered_features": [
+        "Crop",
+        "Season",
+        "Blocks"
+    ],
+    "excluded_all_missing_columns": [
+        "Premium Collected",
+        "Number of Beneficiaries",
+        "Amount Sanctioned (in Rs.)"
+    ],
+    "random_state": 42,
+    "test_size": 0.25,
+    "random_forest": {
+        "n_estimators": 300,
+        "min_samples_leaf": 2
+    },
+    "neural_network": {
+        "epochs": 150,
+        "batch_size": 4,
+        "learning_rate": 0.005,
+        "target_transform": "log1p",
+        "inverse_transform": "maximum(expm1(output), 0)"
+    },
+    "artifacts": {
+        "keras": "crop_insurance_model.h5",
+        "sklearn_and_preprocessor": "crop_insurance_model.pkl"
+    },
+    "valid_records": 20,
+    "training_records": 15,
+    "testing_records": 5,
+    "encoded_features": [
+        "categorical__Crop_banana",
+        "categorical__Crop_chillies",
+        "categorical__Crop_cotton",
+        "categorical__Crop_cumbu",
+        "categorical__Crop_gingelly",
+        "categorical__Crop_groundnut",
+        "categorical__Crop_maize",
+        "categorical__Crop_onion",
+        "categorical__Crop_paddy",
+        "categorical__Crop_sugar cane",
+        "categorical__Crop_tapiaco",
+        "categorical__Crop_turmeric",
+        "categorical__Season_kharif",
+        "categorical__Season_navarai/kodai",
+        "categorical__Season_rabi",
+        "categorical__Season_samba",
+        "numeric__Blocks"
+    ],
+    "test_metrics": {
+        "Mean_Baseline": {
+            "MAE": 1507.52,
+            "RMSE": 1717.6415458412735,
+            "R2": -0.06779494161774746
+        },
+        "Random_Forest": {
+            "MAE": 300.91476507936426,
+            "RMSE": 398.0505965381776,
+            "R2": 0.9426544998207443
+        },
+        "Neural_Network": {
+            "MAE": 651.2508361816406,
+            "RMSE": 1064.779986123237,
+            "R2": 0.589661236206253
+        }
+    },
+    "limitations": [
+        "Single-year dataset with very few observations.",
+        "Missing premium, beneficiary and sanctioned amount data.",
+        "Models estimate experiment counts, not claim payouts."
+    ],
+    "tensorflow_version": "2.18.0"
+}
